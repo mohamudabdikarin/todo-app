@@ -15,7 +15,7 @@ const paddings = {
 
 export function Card({ children, className, padding = 'md' }: CardProps) {
   return (
-    <div className={cn('bg-[var(--bg-card)] rounded-xl border border-[var(--border-main)] shadow-sm', paddings[padding], className)}>
+    <div className={cn('bg-[var(--bg-card)] rounded-xl', { 'border border-[var(--border-main)]': padding !== 'none', 'overflow-hidden': padding === 'none' }, paddings[padding], className)}>
       {children}
     </div>
   );

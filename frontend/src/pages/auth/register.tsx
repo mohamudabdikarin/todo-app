@@ -28,6 +28,7 @@ type RegisterForm = z.infer<typeof registerSchema>;
 
 export function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -84,7 +85,23 @@ export function RegisterPage() {
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
-        <Input id="confirmPassword" label="Confirm Password" type="password" placeholder="Repeat your password" error={errors.confirmPassword?.message} {...register('confirmPassword')} />
+        <div className="relative">
+          <Input
+            id="confirmPassword"
+            label="Confirm Password"
+            type={showConfirmPassword ? 'text' : 'password'}
+            placeholder="Repeat your password"
+            error={errors.confirmPassword?.message}
+            {...register('confirmPassword')}
+          />
+          <button
+            type="button"
+            onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+            className="absolute right-3 bottom-2.5 text-neutral-500 hover:text-neutral-300 cursor-pointer"
+          >
+            {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
         <Button type="submit" className="w-full" loading={loading}>
           <UserPlus className="h-4 w-4" />
           Create Account

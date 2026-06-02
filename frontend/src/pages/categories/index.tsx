@@ -85,7 +85,7 @@ export function CategoriesPage() {
           <h1 className="text-2xl font-bold text-neutral-100">Categories</h1>
           <p className="text-neutral-400 mt-1">Organize your tasks with categories</p>
         </div>
-        <Button size="sm" onClick={openCreate}>
+        <Button onClick={openCreate}>
           <Plus className="h-4 w-4" /> Add Category
         </Button>
       </div>
@@ -99,7 +99,7 @@ export function CategoriesPage() {
           icon={<Palette className="h-12 w-12" />}
           title="No categories"
           description="Create categories to organize your tasks"
-          action={<Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> Add Category</Button>}
+          action={<Button onClick={openCreate}><Plus className="h-4 w-4" /> Add Category</Button>}
         />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

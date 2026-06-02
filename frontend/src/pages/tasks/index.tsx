@@ -124,11 +124,8 @@ export function TasksPage() {
           <p className="text-neutral-400 mt-1">Manage and organize your tasks</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="secondary" size="sm">
-            <Filter className="h-4 w-4" />
-            Filters
-          </Button>
-          <Button size="sm" onClick={() => setShowCreateModal(true)}>
+          
+          <Button  onClick={() => setShowCreateModal(true)}>
             <Plus className="h-4 w-4" />
             New Task
           </Button>
@@ -190,7 +187,7 @@ export function TasksPage() {
             icon={<ListTodo className="h-12 w-12" />}
             title="No tasks found"
             description="Create your first task to get started"
-            action={<Button size="sm" onClick={() => setShowCreateModal(true)}><Plus className="h-4 w-4" /> Create Task</Button>}
+            action={<Button onClick={() => setShowCreateModal(true)}><Plus className="h-4 w-4" /> Create Task</Button>}
           />
         ) : (
           <div className="divide-y divide-[var(--border-sidebar)]">
